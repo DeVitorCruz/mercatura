@@ -11,3 +11,12 @@ export * from './lib/product-management/product-management/product-management.se
 export * from './lib/permission/permission.service';
 export * from './lib/directives/has-permission/has-permission.directive';
 export * from './lib/guards/permission/permission.guard';
+export * from './lib/services/staff/user/staff-user.service';
+export * from './lib/services/staff/tenant/staff-tenant.service';
+export * from './lib/services/staff/subscription/staff-subscription.service';
+export * from './lib/services/staff/plan/staff-plan.service';
+export * from './lib/services/staff/app-catalog/staff-app-catalog.service';
+export * from './lib/services/staff/billing/staff-billing.service';
+export * from './lib/services/staff/blog/staff-blog.service';
+export * from './lib/services/staff/contact/staff-contact.service';
+export * from './lib/services/staff/faq/staff-faq.service';

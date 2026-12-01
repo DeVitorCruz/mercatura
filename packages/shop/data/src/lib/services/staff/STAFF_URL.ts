@@ -1,0 +1,1 @@
+export const STAFF_URL: string = 'https://ecommerce-blog.devitor.local/api/platform/staff';

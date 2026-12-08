@@ -1,0 +1,48 @@
+<div class="tenant-list">
+    <!-- Header -->
+    <div class="tenant-list__header">
+        <div>
+            <h2 class="tenant-list__title">Tenants</h2>
+            <p class="tenant-list__subtitle">
+                {{ pagination()?.total ?? 0 }} tenants total
+            </p>
+            <a  
+                *hasPermission="'tenants.create'"
+                [routerLink]="'/tenants/new'" 
+                class="btn btn--primary">+ Add Tenant</a>
+        </div>
+
+        <!-- Search -->
+        <div class="tenant-list__toolbar">
+            <lib-search-bar 
+                [placeholder]="'Search tenants...'"
+                [filters]="searchFilters"
+                (search)="onSearch($event)" />
+        </div>
+
+        <!-- Table -->
+         <div class="tenant-list__table">
+            <lib-data-table 
+                [columns]="COLUMNS" 
+                [rows]="tenants()"
+                [actions]="ACTIONS" 
+                [pagination]="pagination()"
+                [loading]="loading()"
+                [emptyText]="'No tenants yet.'"
+                (pageChange)="onPageChange($event)"
+                (rowAction)="onRowAction($event)"/>
+         </div>
+
+         <!-- Delete confirm dialog -->
+          @if (deleteTarget()) {
+            <lib-confirm-dialog 
+                [title]="'Delete Tenant'"
+                [message]="'Are you sure you want to delete ' + deleteTarget()!.name + '? This cannot be undone.'"
+                [confirmLabel]="'Delete'" 
+                [danger]="true"
+                [loading]="deleting()"
+                (confirmed)="onDeleteConfirmed()"
+                (cancelled)="onDeleteCancelled()"/>
+          }
+    </div>
+</div>

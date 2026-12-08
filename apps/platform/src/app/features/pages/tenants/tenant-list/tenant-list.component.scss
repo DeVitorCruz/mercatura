@@ -1,0 +1,24 @@
+@use './mixins/tenant-list__header' as *;
+@use './mixins/tenant-list__title' as *;
+
+:host { display: block; width: 100%; }
+
+.tenant-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+
+    &__header {
+        @include tenant-list__header-all-features();
+    }
+
+    &__title {
+        @include tenant-list__title-all-features();
+    }
+
+    &__toolbar, 
+    &__table {
+        width: 100%;
+    }
+}

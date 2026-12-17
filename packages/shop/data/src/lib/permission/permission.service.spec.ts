@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { PermissionService } from './permission';
+import { PermissionService } from './permission.service';
 
 describe('Permission', () => {
   let service: PermissionService;

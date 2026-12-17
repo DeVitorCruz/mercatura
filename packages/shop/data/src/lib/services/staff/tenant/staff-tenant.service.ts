@@ -16,7 +16,7 @@ export class StaffTenantService extends ApiService {
         return this.get<Paginated<StaffTenant>>(`tenants`, params);
     }
 
-    getOne(id: string): Observable<StaffTenant> {
+    getOne(id: number): Observable<StaffTenant> {
         return this.get<StaffTenant>(`tenants/${id}`);
     }
 

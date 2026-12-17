@@ -4,7 +4,7 @@ import { Observable } from 'rxjs';
 
 @Service()
 export class ApiService {
-    protected readonly http: HttpClient = inject(HttpClient);
+    protected readonly http = inject(HttpClient);
     protected readonly BASE_URL: string = 'https://ecommerce-blog.devitor.local/api';
 
     protected get<T>(endpoint: string, params?: Record<string, string | number>): Observable<T> {

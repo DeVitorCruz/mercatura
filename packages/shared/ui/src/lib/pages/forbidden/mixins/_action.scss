@@ -1,0 +1,9 @@
+@mixin action-all-features() {
+    margin-top: .5rem;
+    padding: .5rem 1.25rem;
+    border-radius: .375rem;
+    background: var(--color-primary, #2563eb);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}

@@ -17,34 +17,27 @@ import { catchError, of } from 'rxjs';
   styleUrl: './icon.component.scss',
 })
 export class IconComponent {
-  public readonly name: InputSignal<string> =
-    input.required<string>();
+  private readonly http = inject(HttpClient);
+  private readonly sanitizer = inject(DomSanitizer);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   
-  public readonly size: InputSignal<number> =
-    input<number>(16);
-
-  private readonly HTTP: HttpClient = inject(HttpClient);
-  private readonly SANITIZER: DomSanitizer =
-    inject(DomSanitizer);
-  private readonly isBrowser: boolean =
-    isPlatformBrowser(inject(PLATFORM_ID));
-
-  public readonly svg: WritableSignal<SafeHtml> = 
-    signal<SafeHtml>('');
+  readonly name = input.required<string>();
+  readonly size = input<number>(16);
+  readonly svg = signal<SafeHtml>('');
 
   constructor() {
     effect(() => {
       const ICON_NAME: string = this.name();
       if (!this.isBrowser || !ICON_NAME) return;
 
-      this.HTTP.get(
+      this.http.get(
         `/assets/icons/${ICON_NAME}.svg`,
         { responseType: 'text' }
       ).pipe(
         catchError(() => of(''))
       ).subscribe(svg => {
         this.svg.set(
-          this.SANITIZER.bypassSecurityTrustHtml(svg)
+          this.sanitizer.bypassSecurityTrustHtml(svg)
         )
       });
     });

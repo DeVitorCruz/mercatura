@@ -36,6 +36,6 @@ export class DataTableComponent {
   getPages(): number[] {
     const p: TablePagination = this.pagination()!;
     if(!p) return [];
-    return Array.from({ length: p.lastPage }, (_, i) => i + 1);
+    return Array.from({ length: p.last_page }, (_, i) => i + 1);
   }
 }

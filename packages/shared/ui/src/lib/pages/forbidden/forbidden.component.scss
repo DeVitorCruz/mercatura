@@ -1,0 +1,27 @@
+@use './mixins/forbidden-main' as *;
+@use './mixins/code' as *;
+@use './mixins/title' as *;
+@use './mixins/message' as *;
+@use './mixins/action' as *;
+
+.forbidden {
+    @include forbidden-main-all-features();
+
+    &__code {
+        @include code-all-features();
+    }
+
+    &__title {
+        @include title-all-features();
+    }
+
+    &__message {
+        @include message-all-features();
+    }
+
+    &__action {
+        @include action-all-features();
+    }   
+
+    &:hover { opacity: .9; }
+}

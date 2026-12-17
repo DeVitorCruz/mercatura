@@ -23,10 +23,10 @@ export interface Product {
   category?: string;
   tags?: string[];
   rating?: number;
-  reviewCount?: number;
+  review_count?: number;
   specs?: string;
   price?: number; // <- flat price for simple products
-  inStock?: boolean; // <- stock stats
+  in_stock?: boolean; // <- stock stats
   variants?: ProductVariant[];
 };
 

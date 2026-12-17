@@ -15,11 +15,12 @@ export interface TableAction {
     label: string;
     icon?: string;
     danger?: boolean;
+    permissions?: string[];
 };
 
 export interface TablePagination {
   total: number;
-  perPage: number;
-  currentPage: number;
-  lastPage: number;  
+  per_page: number;
+  current_page: number;
+  last_page: number;  
 };

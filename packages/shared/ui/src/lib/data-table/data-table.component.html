@@ -87,32 +87,32 @@
         </div>
 
         <!-- Pagination -->
-        @if (pagination() && pagination()!.lastPage > 1) {
+        @if (pagination() && pagination()!.last_page > 1) {
             <div class="data-table__pagination">
                 <span class="data-table__pagination-info">
-                    Showing {{ (pagination()!.currentPage - 1) * pagination()!.perPage + 1 }}
-                    - {{ [pagination()!.currentPage * pagination()!.perPage, pagination()!.total] | min }}
+                    Showing {{ (pagination()!.current_page - 1) * pagination()!.per_page + 1 }}
+                    - {{ [pagination()!.current_page * pagination()!.per_page, pagination()!.total] | min }}
                     of {{ pagination()!.total }}
                 </span>
                 <div class="data-table__pagination-btns">
                     <button 
                         type="button"
-                        [disabled]="pagination()!.currentPage === 1"
-                        (click)="pageChange.emit(pagination()!.currentPage - 1)">
+                        [disabled]="pagination()!.current_page === 1"
+                        (click)="pageChange.emit(pagination()!.current_page - 1)">
                         ‹
                     </button>
                     @for (page of getPages(); track page) {
                         <button 
                             type="button"
-                            [class.is-active]="page === pagination()!.currentPage"
-                            click="pageChange.emit(page)">
+                            [class.is-active]="page === pagination()!.current_page"
+                            (click)="pageChange.emit(page)">
                             {{ page }}
                         </button>
                     }
                     <button 
                         type="button"
-                        [disabled]="pagination()!.currentPage === pagination()!.lastPage"
-                        (click)="pageChange.emit(pagination()!.currentPage + 1)">
+                        [disabled]="pagination()!.current_page === pagination()!.last_page"
+                        (click)="pageChange.emit(pagination()!.current_page + 1)">
                         ›
                     </button>
                 </div>

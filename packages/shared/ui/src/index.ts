@@ -17,3 +17,5 @@ export * from './lib/data-card/data-card.component';
 export * from './lib/search-bar/search-bar.component';
 export * from './lib/confirm-dialog/confirm-dialog.component';
 export * from './lib/pipes/min/min-pipe.pipe';
+export * from './lib/pages/forbidden/forbidden.component';
+export * from './lib/pages/placeholder/placeholder.component';

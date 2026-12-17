@@ -1,0 +1,17 @@
+<div class="placeholder">
+    @if (svgIcon()) {
+        <div class="placeholder__icon">
+            <lib-icon 
+                [name]="svgIcon()?.name!"
+                [size]="svgIcon()?.size!" />
+        </div>
+    } @else if (SGV_ICON) {
+        <div class="placeholder__icon">
+            <lib-icon 
+                [name]="SGV_ICON.name!"
+                [size]="SGV_ICON.size!" />
+        </div>
+    }
+    <h2 class="placeholder__title">{{ TITLE }}</h2>
+    <p class="placeholder__text">{{ PARAGRAPH }}</p>
+</div>

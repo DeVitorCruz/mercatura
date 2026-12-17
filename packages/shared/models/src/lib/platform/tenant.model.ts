@@ -4,7 +4,6 @@ export type TenantStatus =
     'trial' | 'active' | 'suspended' | 'cancelled';
 
 export interface Plan {
-    id?: number;
     name: string;
     slug: string;
     description?: string;
@@ -13,7 +12,7 @@ export interface Plan {
     max_apps: number;
     max_products: number;
     max_domains: number;
-    features?: string;
+    features?: string | null;
 };
 
 export interface TenantSubscription {
@@ -26,6 +25,7 @@ export interface TenantSubscription {
 
 export interface Tenant {
     id: number;
+    user_id: number;
     name: string;
     slug: string;
     status: TenantStatus;
@@ -33,6 +33,8 @@ export interface Tenant {
     trial_days_remaining?: number | null;
     subscription?: TenantSubscription;
     apps?: TenantApp[];
+    created_at?: string;
+    updated_at?: string;
 };
 
 // --- Helpers ---------------------------------------

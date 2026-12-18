@@ -1,4 +1,4 @@
-import { Component, inject, input, InputSignal, signal } from '@angular/core';
+import { Component, inject, input, signal } from '@angular/core';
 import { FormUiComponent, FormConfig, FormField } from '@mercatura/ui';
 import { REGISTER_FORM_FIELDS } from './REGISTER_FORM_FIELDS';
 import { AuthService } from '@mercatura/shop/data';

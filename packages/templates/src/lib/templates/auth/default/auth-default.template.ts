@@ -34,6 +34,7 @@ export function buildAuthDefaultRoutes(
                     data: {
                         redirectTo: config.loginRedirectTo ?? '/dashboard',
                         middlePathList: config.loginPath,
+                        authUserPath: config.authUserPath,
                     },
                 },
                 {

@@ -1,0 +1,27 @@
+@use './mixins/tenant-form-main' as *;
+@use './mixins/tenant-form-back' as *;
+@use './mixins/tenant-form-title' as *;
+@use './mixins/tenant-form-error' as *;
+@use './mixins/tenant-form-card' as *;
+
+:host { display: block; width: 100%; }
+
+.tenant-form {
+    @include tenant-form-main-all-features();
+
+    &__back {
+        @include tenant-form-back-all-features();
+    }
+
+    &__title {
+        @include tenant-form-title-all-features();
+    }
+
+    &__error {
+        @include tenant-form-error-all-features();
+    }
+
+    &__card {
+        @include tenant-form-card-all-features();
+    }
+}

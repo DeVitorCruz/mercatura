@@ -1,0 +1,11 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-detail-card-all-features() {
+    @include p(1.25rem);
+    border-radius: .5rem;
+    border: 1px solid var(--color-border, #e5e7eb);
+    h3 { @include m(0 0 .75rem); font-size: 1rem; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: .5rem 1rem; margin: 0 }
+    dt { color: var(--color-text-secodary, #6b7280); }
+    dd { @include m(0); }
+}

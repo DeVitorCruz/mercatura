@@ -1,0 +1,7 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-form-card-all-features() {
+    @include p(1.5rem);
+    border: 1px solid var(--color-border, #e5e5eb);
+    border-radius: .5rem;
+}

@@ -1,0 +1,75 @@
+<div class="tenant-detail">
+    <a [routerLink]="'/tenants'" class="tenant-detail__back">← Back to Tenants</a>
+
+    @if (loading()) {
+        <div>Loading...</div>
+    } @else if (error()) {
+        <div class="tenant-detail__error">{{ error() }}</div>
+    } @else if (tenant(); as t) {
+        <div class="tenant-detail__header">
+            <div>
+                <div class="tenant-detail__title">{{ t.name }}</div>
+                <p class="tenant-detail__subtitle">{{ t.slug }}</p>
+            </div>
+            <div class="tenant-detail__actions">
+                <a 
+                    *hasPermission="'tenants.edit'"
+                    [routerLink]="['/tenants', t.id, 'edit']" 
+                    class="btn btn--primary">Edit</a>
+
+                <button 
+                    *hasPermission="'tenants.delete'"
+                    class="btn btn--danger"
+                    type="button"
+                    (click)="confirmDelete.set(true)">Delete</button>
+            </div>
+        </div>
+
+        <div class="tenant-detail__grid">
+            <section class="tenant-detail__card">
+                <h3>General</h3>
+                <dl>
+                    <dt>Status</dt><dd>{{ t.status }}</dd>
+                    <dt>Created</dt><dd>{{ t.created_at | date: 'medium' }}</dd>
+                    <dt>Updated</dt><dd>{{ t.updated_at | date: 'medium' }}</dd>
+                </dl>
+            </section>
+
+            <section class="tenant-detail__card">
+                <h3>Owner</h3>
+                @if (t.owner; as o) {
+                    <dl>
+                        <dt>Name</dt><dd>{{ o.name }}</dd>
+                        <dt>Email</dt><dd>{{ o.email }}</dd>
+                    </dl>
+                } @else {
+                    <p>no owner.</p>
+                }
+            </section>
+
+            <section class="tenant-detail__card">
+                <h3>Subscription</h3>
+                @if (t.subscription; as s) {
+                    <dl>
+                        <dt>Plan</dt><dd>{{ s.plan?.name ?? '-' }}</dd>
+                        <dt>Status</dt><dd>{{ s.status }}</dd>
+                        <dt>Period</dt><dd>{{ s.current_period_start | date: 'mediumDate' }}</dd>
+                    </dl>
+                } @else {
+                    <p>no active subscription.</p>
+                }
+            </section>
+        </div>
+
+        @if (confirmDelete()) {
+            <lib-confirm-dialog 
+                [title]="'Delete Tenant'" 
+                [message]="'Are you sure you want to delete ' + t.name + '? This cannot be undone.'"
+                [confirmLabel]="'Delete'"
+                [danger]="true"
+                [loading]="deleting()"
+                (confirmed)="onDeleteConfirmed()"
+                (cancelled)="confirmDelete.set(false)" />
+        }
+    }
+</div>

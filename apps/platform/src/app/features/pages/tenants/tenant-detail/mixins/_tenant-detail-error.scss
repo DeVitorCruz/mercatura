@@ -1,0 +1,8 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-detail-error-all-features() {
+    @include p(.75rem);
+    border-radius: .375rem;
+    background: #fef2f2;
+    color: #b91c1c;
+}

@@ -1,0 +1,7 @@
+@use '@mercatura/ui/styles/mercatura' as *; 
+
+@mixin tenant-form-main-all-features() {
+    @include flex-col();
+    @include p(1.5rem);   
+    max-width: 48rem;
+}

@@ -1,0 +1,6 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-detail-subtitle-all-features() {
+    @include m(.25rem);
+    color: var(--color-text-secondary , #6b7280);
+}

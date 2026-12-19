@@ -1,0 +1,6 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-detail-header-all-features() {
+    @include flex-between();
+    gap: 1rem;
+}

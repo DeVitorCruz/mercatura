@@ -1,0 +1,5 @@
+@mixin tenant-detail-actions-all-features() {
+    display: flex;
+    gap: .5rem;
+    align-items: flex-start;
+}

@@ -1,0 +1,7 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-form-title-all-features() {
+    font-size: 1.5rem;
+    font-weight: 600;
+    @include m(0.5rem 0 0);
+}

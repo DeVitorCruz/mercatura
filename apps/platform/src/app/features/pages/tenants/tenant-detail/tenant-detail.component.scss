@@ -1,0 +1,50 @@
+@use './mixins/tenant-detail-main' as *;
+@use './mixins/tenant-detail-back' as *;
+@use './mixins/tenant-detail-error' as *;
+@use './mixins/tenant-detail-header' as *;
+@use './mixins/tenant-detail-title' as *;
+@use './mixins/tenant-detail-subtitle' as *;
+@use './mixins/tenant-detail-actions' as *;
+@use './mixins/tenant-detail-grid' as *;
+@use './mixins/tenant-detail-card' as *;
+@use './mixins/btn/tenant-detail-btn-main' as *;
+
+.tenant-detail {
+    @include tenant-detail-main-all-features();
+    
+    &__back {
+        @include tenant-detail-back-all-features();
+    }
+
+    &__error {
+        @include tenant-detail-error-all-features();
+    }
+
+    &__header {
+        @include tenant-detail-header-all-features();
+    }
+
+    &__title {
+        @include tenant-detail-title-all-features();
+    }
+
+    &__subtitle {
+        @include tenant-detail-subtitle-all-features();
+    }
+
+    &__actions {
+        @include tenant-detail-actions-all-features();
+    }
+
+    &__grid {
+        @include tenant-detail-grid-all-features();
+    }
+
+    &__card {
+        @include tenant-detail-card-all-features();
+    }
+}
+
+.btn {
+    @include tenant-detail-btn-main-all-features();
+}

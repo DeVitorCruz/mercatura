@@ -7,6 +7,8 @@ import { Router, RouterLink } from '@angular/router';
 import { HasPermissionDirective } from '@mercatura/shop/data';
 import { COLUMNS } from '../table-config/COLUMNS';
 import { ACTIONS } from '../table-config/ACTIONS';
+import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-tenant-list',
@@ -20,6 +22,8 @@ import { ACTIONS } from '../table-config/ACTIONS';
 export class TenantListComponent implements OnInit {
   private readonly tenantSvc = inject(StaffTenantService);
   private readonly router = inject(Router);
+
+  private readonly search$ = new Subject<string>();
   
   readonly tenants = signal<StaffTenant[]>([]);
   readonly pagination = signal<Omit<Paginated<StaffTenant>, 'data'> | null>(null);
@@ -34,6 +38,18 @@ export class TenantListComponent implements OnInit {
 
   private search: string = '';
   private currentPage: number = 1;
+
+  constructor() {
+    this.search$.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      takeUntilDestroyed(),
+    ).subscribe(term => {
+      this.search = term;
+      this.currentPage = 1;
+      this._load();
+    });
+  }
   
   ngOnInit(): void {
     this._load();
@@ -56,9 +72,7 @@ export class TenantListComponent implements OnInit {
   }
 
   onSearch(term: string): void {
-    this.search = term;
-    this.currentPage = 1;
-    this._load();
+    this.search$.next(term);
   }
 
   onPageChange(page: number): void {

@@ -1,0 +1,23 @@
+<div class="tenant-form">
+    <div class="tenant-form__header">
+        <a 
+            [routerLink]="'/tenants'" 
+            class="tenant-form__back">← Back to Tenants</a>
+        <h2 class="tenant-form__title">{{ isEdit() ? 'Edit' : 'Add Tenant' }}</h2>
+    </div>
+
+    @if (error()) {
+        <div class="tenant-form__error">{{ error() }}</div>
+    }
+
+    @if (loading()) {
+        <div class="tenant-form__loading">Loading...</div>
+    } @else {
+        <div class="tenant-form__card">
+            <lib-ui-form 
+                [config]="config()"
+                [loading]="loading()"
+                (formSubmit)="onSubmit($event)" />
+        </div>
+    }
+</div>

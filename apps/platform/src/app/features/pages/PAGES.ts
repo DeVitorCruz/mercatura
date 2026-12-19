@@ -29,7 +29,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'App Catalog', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'box', size: 16, }, 
+            svgIcon: {  name: 'box', size: 16, }, 
             permissions: ['apps.catalog.view'],
             redirectTo: '/dashboard',
         } 
@@ -38,24 +38,41 @@ export const PAGES: Route[] = [
         path: 'tenants', 
         canActivate: [permissionGuard],
         loadComponent: () => 
-            import('@mercatura/ui').then(m => m.PlaceholderComponent), 
+            import('../pages/tenants/tenant-list/tenant-list.component').then(m => m.TenantListComponent), 
         data: { 
             title: 'Tenants', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'building', size: 16, }, 
+            svgIcon: {  name: 'building', size: 16, }, 
             permissions: ['tenants.view'],
             redirectTo: '/dashboard',
+        } 
+    },
+    { 
+        path: 'tenants/new', 
+        canActivate: [permissionGuard],
+        loadComponent: () => 
+            import('./tenants/tenant-form/tenant-form.component').then(m => m.TenantFormComponent), 
+        data: {  
+            permissions: ['tenants.create'],
+            redirectTo: '/403',
+        } 
+    },
+    { 
+        path: 'tenants/:id/edit', 
+        canActivate: [permissionGuard],
+        loadComponent: () => 
+            import('./tenants/tenant-form/tenant-form.component').then(m => m.TenantFormComponent), 
+        data: {  
+            permissions: ['tenants.edit'],
+            redirectTo: '/403',
         } 
     },
     { 
         path: 'tenants/:id', 
         canActivate: [permissionGuard],
         loadComponent: () => 
-            import('@mercatura/ui').then(m => m.PlaceholderComponent), 
-        data: { 
-            title: 'Tenants Detail', 
-            paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'building', size: 16, }, 
+            import('./tenants/tenant-detail/tenant-detail.component').then(m => m.TenantDetailComponent), 
+        data: {  
             permissions: ['tenants.view'],
             redirectTo: '/dashboard',
         } 
@@ -68,7 +85,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Plans', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'layers', size: 16, }, 
+            svgIcon: {  name: 'layers', size: 16, }, 
             permissions: ['plans.view'],
             redirectTo: '/dashboard',
         } 
@@ -81,7 +98,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Subscriptions', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'credit-card-2-front', size: 16, }, 
+            svgIcon: {  name: 'credit-card-2-front', size: 16, }, 
             permissions: ['subscriptions.view'],
             redirectTo: '/dashboard',
         } 
@@ -94,7 +111,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Billing', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'receipt', size: 16, }, 
+            svgIcon: {  name: 'receipt', size: 16, }, 
             permissions: ['billing.view'],
             redirectTo: '/dashboard',
         } 
@@ -107,7 +124,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Users', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'people', size: 16, }, 
+            svgIcon: {  name: 'people', size: 16, }, 
             permissions: ['users.view'],
             redirectTo: '/dashboard',
         } 
@@ -120,7 +137,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Contacts', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'envelope', size: 16, }, 
+            svgIcon: {  name: 'envelope', size: 16, }, 
             permissions: ['platform.contacts.view-any'],
             redirectTo: '/dashboard',
         } 
@@ -133,7 +150,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Blog', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'newspaper', size: 16, }, 
+            svgIcon: {  name: 'newspaper', size: 16, }, 
             permissions: ['platform.blog.view'],
             redirectTo: '/dashboard',
         } 
@@ -146,7 +163,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'FAQ', 
             paragraph: 'Coming soon.', 
-            sgvIcon: {  name: 'question-circle', size: 16, }, 
+            svgIcon: {  name: 'question-circle', size: 16, }, 
             permissions: ['platform.faq.view'],
             redirectTo: '/dashboard',
         } 
@@ -158,7 +175,7 @@ export const PAGES: Route[] = [
         data: { 
             title: 'Settings', 
             paragraph: 'This page is under construction.', 
-            sgvIcon: {  name: 'balloon', size: 16, }, 
+            svgIcon: {  name: 'balloon', size: 16, }, 
         } 
     },
 ]; 

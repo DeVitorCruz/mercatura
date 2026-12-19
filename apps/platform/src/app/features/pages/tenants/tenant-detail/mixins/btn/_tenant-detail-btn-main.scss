@@ -1,0 +1,22 @@
+@use '@mercatura/ui/styles/mercatura' as *;
+
+@mixin tenant-detail-btn-main-all-features() {
+    display: inline-flex;
+    align-items: center;
+    padding: .5rem 1rem;
+    border-radius: .375rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    border: 0;
+
+    &--primary {
+        background: var(--color-primary, #2563eb);
+        color: #fff;
+    }
+
+    &--danger {
+        background: #dc2626;
+        color: #fff;
+    }
+}

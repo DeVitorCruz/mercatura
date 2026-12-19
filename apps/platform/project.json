@@ -22,11 +22,7 @@
           }
         ],
         "styles": ["apps/platform/src/styles.scss"],
-        "server": "apps/platform/src/main.server.ts",
-        "ssr": {
-          "entry": "apps/platform/src/server.ts"
-        },
-        "outputMode": "server"
+        "outputMode": "static"
       },
       "configurations": {
         "production": {
